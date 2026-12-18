@@ -9,7 +9,7 @@ A cross-platform music player built with Expo (React Native + TypeScript). The l
 ## Run locally
 
 ```bash
-npm install
+npm install             # also renders the icon and cover images from SVG
 npx expo start          # dev server for Expo Go / development build
 npx expo start --web    # browser preview (phone-width layout)
 npm run typecheck       # tsc --noEmit
@@ -22,7 +22,7 @@ playback and lock-screen controls. Expo Go can open the UI, but those native fea
 ## Builds
 
 Both builds run in GitHub Actions (`.github/workflows/build.yml`) and can also be run by hand.
-Generated folders (`ios/`, `android/`, `build/`) are not committed.
+Generated folders (`ios/`, `android/`, `build/`) and generated images are not committed.
 
 ### Unsigned iOS IPA (no Apple Developer account needed to build)
 
@@ -87,9 +87,9 @@ src/components/     Glass, Backdrop, SeekBar, TrackRow, MiniPlayer, Lyrics, Queu
 src/state/          PlayerContext (audio, queue, lock screen metadata, haptics)
 src/data/           Demo catalog, playlists, lyrics
 src/lib/            Lyrics timing helpers, time formatting
-scripts/            Local unsigned iOS IPA and Android APK build scripts, icon generator
+scripts/            Local build scripts and the icon/cover generator (prepare-assets.mjs)
 assets/icon.svg     Source for the app icon; scripts/prepare-assets.mjs renders the PNGs
-assets/covers/      420px JPEG cover art for the demo catalog
+assets/covers-src/  SVG cover art sources; scripts/prepare-assets.mjs renders 420px JPEGs
 .github/workflows/  CI for the unsigned IPA and APK
 ```
 

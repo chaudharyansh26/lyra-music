@@ -1,5 +1,6 @@
-// Generates the app icon PNGs from assets/icon.svg with sharp.
-// Runs automatically on `npm install` (postinstall) and before native builds.
+// Generates the app icon PNGs from assets/icon.svg and the cover JPEGs from
+// assets/covers-src/*.svg with sharp. Runs on `npm install` (postinstall) and
+// before native builds.
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -28,4 +29,13 @@ await sharp({
   .png()
   .toFile(path.join(assets, 'android-icon-background.png'));
 
-console.log('Generated icon assets from assets/icon.svg');
+const coversDir = path.join(assets, 'covers');
+await mkdir(coversDir, { recursive: true });
+for (const name of ['afterglow', 'glass', 'golden', 'velvet']) {
+  await sharp(path.join(assets, 'covers-src', `${name}.svg`), { density: 300 })
+    .resize(420, 420)
+    .jpeg({ quality: 76, mozjpeg: true })
+    .toFile(path.join(coversDir, `${name}.jpg`));
+}
+
+console.log('Generated icon assets and cover art from SVG sources');

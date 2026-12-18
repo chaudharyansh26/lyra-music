@@ -36,13 +36,14 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated from assets/icon.svg by scripts/prepare-assets.mjs
+# generated from SVG sources by scripts/prepare-assets.mjs
 /assets/icon.png
 /assets/splash-icon.png
 /assets/favicon.png
 /assets/android-icon-foreground.png
 /assets/android-icon-background.png
 /assets/android-icon-monochrome.png
+/assets/covers/*.jpg
 
 # lockfile is not committed (CI runs npm install)
 /package-lock.json
