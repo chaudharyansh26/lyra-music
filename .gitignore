@@ -1,0 +1,48 @@
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+/ios
+/android
+/build
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated from assets/icon.svg by scripts/prepare-assets.mjs
+/assets/icon.png
+/assets/splash-icon.png
+/assets/favicon.png
+/assets/android-icon-foreground.png
+/assets/android-icon-background.png
+/assets/android-icon-monochrome.png
+
+# lockfile is not committed (CI runs npm install)
+/package-lock.json
